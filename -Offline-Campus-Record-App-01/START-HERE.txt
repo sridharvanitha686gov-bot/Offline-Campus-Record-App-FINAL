@@ -1,0 +1,27 @@
+Campus Record for Windows
+
+1. Extract the entire ZIP to a writable folder on a trusted Windows PC.
+2. Double-click CampusRecord.exe. Your browser opens http://127.0.0.1:8081/.
+3. On the first visit create your own administrator username and password (10 or more
+   characters). There is no default password. Select your initials to add faculty accounts.
+4. Keep the console window open while using the app. Press Ctrl+C to stop it.
+   If Campus Record is already running on this PC, the launcher opens that instance instead.
+
+Local records are stored in data\attendance.db beside the executable. To move the register,
+stop the server and copy the entire data folder. Keep the same browser address until all
+browser-only entries have reached SQLite. Protect this folder and the browser profile.
+Daily backups are in data\backups. Open Recovery for backups and Storage for sync.
+Administrators can use Recovery to check the database, preview and retrieve missing
+records, undo deletions or restore a backup. A backup restore pauses sync. See RECOVERY.md
+for crash recovery instructions. Keep a private downloaded backup on a separate drive.
+
+Optional Supabase connection
+
+Run supabase\schema.sql in the project's SQL Editor. Copy backend\.env.example to
+backend\.env next to the executable. Set SUPABASE_URL and SUPABASE_KEY using the
+project URL and a server-side secret key. Keep the file private. Restart Campus Record
+and click Sync now. Use one database per project. If Late is rejected on an existing
+register, open Storage and apply the displayed SQL in the linked project's SQL Editor.
+
+This portable package includes no credentials or existing student records. It works
+locally with no internet, Python installation or Docker installation.

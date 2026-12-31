@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Campus Record is an offline attendance register for classes. Record attendance, track student progress, export monthly reports and recover records on your device.">
+  <title>Help center · Campus Record</title>
+  <link rel="icon" href="/campus.svg">
+  <link rel="manifest" href="/register.webmanifest">
+  <link rel="preload" href="/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/website.css">
+  <script defer src="/website.js"></script>
+  
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="cloud" viewBox="0 0 24 24"><path d="M6 18a5 5 0 0 1-1-10 7 7 0 0 1 13 1 4.5 4.5 0 0 1 0 9m-9-2 3 3 5-6"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="class" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2m1-17a4 4 0 0 1 0 8m2 3q3 1 3 5"/></symbol>
+    <symbol id="chart" viewBox="0 0 24 24"><path d="M3 3v16q0 2 2 2h16M8 16v-5m5 5V4m5 12V8"/></symbol>
+    <symbol id="protect" viewBox="0 0 24 24"><path d="M12 2l8 3v6q0 7-8 11-8-4-8-11V5zM8 12l3 3 5-6"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m10 8 6 4-6 4Z" fill="currentColor" stroke-width="1"/></symbol>
+    <symbol id="refresh" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="/"><img src="/campus.svg" width="40" height="40" alt="">Campus Record</a>
+      <nav aria-label="Website" id="main-nav">
+        <a href="/">Home</a>
+        <a href="/#features">Features</a>
+        <a href="/#demo">Live demo</a>
+        <a href="/help">Help center</a>
+      </nav>
+      <div class="header-actions">
+        <a class="button primary" href="/app"><span data-cta>Sign in</span><svg><use href="#arrow"/></svg></a>
+        <button id="menu" aria-label="Menu" aria-controls="main-nav" aria-expanded="false"><svg><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      </div>
+    </div>
+  </header>
+<main id="main" class="wrap help"><p class="overline">Campus Record guide</p><h1>Help center</h1><p>Find your way around the register, offline access and recovery.</p><p><a href="#attendance">Taking attendance</a> · <a href="#offline">Working offline</a> · <a href="#reports">Reports and percentages</a> · <a href="#recovery">Disaster recovery</a> · <a href="#privacy">Storage and privacy</a> · <a href="#access">Accounts and access</a> · <a href="#sync">Troubleshooting sync</a></p><section id="attendance"><h2>Taking attendance</h2><p>Open the register and sign in. Administrators register students and classes under Students. Select Mark class, choose the date and subject, mark everyone present and adjust individual statuses. Already marked students are skipped.</p></section><section id="offline"><h2>Working offline</h2><p>Keep Campus Record running on this device. Internet is only needed for cloud sync. A previously loaded signed-in tab can queue new attendance during a local server outage. Keep the same browser profile, site address and account until the queue is empty.</p></section><section id="reports"><h2>Reports and percentages</h2><p>Choose Reports, a month and a class. Present and Late count as attended. The percentage uses recorded entries only. Unmarked sessions are excluded. Rates below 75% are highlighted. Download the monthly PDF or Excel workbook, or export filtered attendance as CSV.</p></section><section id="recovery"><h2>Disaster recovery</h2><p>Administrators can check the database, download a backup, search the recycle bin and review snapshots under Recovery. Retrieve adds one missing entry. A full restore replaces attendance and student lists and pauses cloud sync. Review restored records before resuming sync. Keep a private downloaded backup on another drive.</p></section><section id="privacy"><h2>Storage and privacy</h2><p>Attendance, student lists and local accounts are saved on this device. The browser caches attendance for offline use. If Supabase is configured, attendance syncs to that project. Protect the device, browser profile and downloaded backups. Sign out on shared devices. The public demo uses fictional records and does not save its changes.</p></section><section id="access"><h2>Accounts and access</h2><p>The first launch creates an administrator. Administrators create faculty accounts from their profile. Faculty can mark and edit attendance and export reports. Ask an administrator for access or help with your account. Local server access is required to sign in.</p></section><section id="sync"><h2>Troubleshooting sync</h2><p>Open Storage to check pending entries and sync history. Reconnect the local service first, then retry sync. Conflicting records require administrator review. If Supabase rejects Late, use the SQL shown in Storage in the linked project's SQL Editor. Keep pending entries until synchronization confirms them.</p></section><p><a class="button primary" href="/app">Open register</a></p></main>  <footer>
+    <div class="wrap foot">
+      <a class="brand" href="/"><img src="/campus.svg" width="35" height="35" alt="">Campus Record</a>
+      <div class="links">
+        <a href="/#demo">Live demo</a>
+        <a href="/help">Help center</a>
+        <a href="/help#recovery">Recovery</a>
+        <a href="/help#privacy">Privacy</a>
+        <a href="/app">Open register</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

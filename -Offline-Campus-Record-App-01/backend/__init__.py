@@ -1,0 +1,1 @@
+"""Campus Record local application."""

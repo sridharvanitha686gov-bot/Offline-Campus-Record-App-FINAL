@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="manifest" href="/register.webmanifest">
+  <meta name="theme-color" content="#3858eb">
+  <title>Attendance | Campus Record</title>
+  <link rel="icon" href="/campus.svg">
+  <link rel="preload" href="/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="attendance-service.js"></script>
+  <link rel="stylesheet" href="campus.css">
+  <script defer src="app.js"></script>
+  <script defer src="reports.js"></script>
+  <script defer src="campus.js"></script>
+</head>
+<body class="locked">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 14h.1m4 0h.1m4 0h.1M8 17h.1m4 0h.1"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="5" rx="2"/><path d="M6 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-1M8 14l3 3 5-6"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v16q0 2 2 2h16M8 16v-5m5 5V4m5 12V8"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M6 18a5 5 0 0 1-1-10 7 7 0 0 1 13 1 4.5 4.5 0 0 1 0 9"/></symbol>
+    <symbol id="i-synced" viewBox="0 0 24 24"><use href="#i-cloud"/><path d="m8.5 16 3 3 5-6"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.6 14.2A9 9 0 0 1 9.8 3.4a9.1 9.1 0 1 0 10.8 10.8Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2m1-17a4 4 0 0 1 0 8m2 3q3 1 3 5"/></symbol>
+    <symbol id="i-present" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-absent" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 11a9 9 0 0 1 15-5l3 3m0-6v6h-6m6 4a9 9 0 0 1-15 5l-3-3m0 6v-6h6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h9m4 0h5"/><circle cx="10" cy="7" r="2.5"/><circle cx="14" cy="17" r="2.5"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M15 5l4 4M4 20l4-1L20.5 6.5a2.8 2.8 0 0 0-4-4L4.5 15Z"/></symbol>
+    <symbol id="i-delete" viewBox="0 0 24 24"><path d="M4 6h16M9 6V3h6v3M6 6l1 13q0 2 2 2h6q2 0 2-2l1-13M10 10v7m4-7v7"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M4 5q0-2 2-2h12q2 0 2 2v10q0 2-2 2h-8l-6 4zM8 8h8m-8 5h5"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12Q12 -4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-hide" viewBox="0 0 24 24"><path d="M3 3l18 18M5 6Q3 8 2 12Q8 21 16 18M10 5Q17 4 22 12L19 16M10 10a3 3 0 0 0 4 4"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2l8 3v6q0 7-8 11-8-4-8-11V5zM8 12l3 3 5-6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h10a1 1 0 0 1 1 1v1"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7M12 7v5l4 2"/></symbol>
+    <symbol id="i-signout" viewBox="0 0 24 24"><path d="M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5M10 12h11m-5-5 5 5-5 5"/></symbol>
+  </svg>
+
+  <div id="login-screen">
+    <section class="panel welcome">
+      <div class="welcome-art">
+        <div class="brand"><img src="campus.svg" alt="">Campus Record</div>
+        <div class="welcome-copy"><p>Attendance</p><p>on campus.</p><span>Mark attendance and review reports without an internet connection.</span></div>
+      </div>
+      <form id="login-form">
+        <div><h1 id="login-title">Sign in</h1><p id="login-info">Checking the local registerâ€¦</p></div>
+        <label>Username<input id="username" name="username" required minlength="3" maxlength="40" pattern="[a-zA-Z0-9_.\-]{3,40}" autocomplete="username" placeholder="Your username"></label>
+        <div class="password-field">
+          <label for="password">Password</label>
+          <input type="password" id="password" required minlength="10" maxlength="128" autocomplete="current-password" placeholder="At least 10 characters">
+          <button type="button" class="icon" id="show-password" aria-label="Show password" aria-pressed="false"><svg><use href="#i-eye"/></svg></button>
+        </div>
+        <label id="repeat-label" hidden>Confirm password<input type="password" id="repeat" autocomplete="new-password"></label>
+        <div class="form-error" role="alert" id="login-error"></div>
+        <button id="sign-in" disabled>Sign in</button>
+        <button id="retry-login" type="button" class="link" hidden>Reconnect</button>
+        <a href="/help" class="local-signin">Help center</a><a href="/" class="local-signin">Back to website</a><p class="local-signin"><svg><use href="#i-shield"/></svg>Local account on this device</p>
+      </form>
+    </section>
+  </div>
+  <header>
+    <div class="wrap topbar">
+      <a class="brand" href="#overview"><img width="38" height="38" alt="" src="campus.svg">Campus Record</a>
+      <nav aria-label="Main">
+        <span class="nav-section">Workspace</span>
+        <a href="#overview" aria-current="page"><svg><use href="#i-list"/></svg>Attendance</a>
+        <a href="#students"><svg><use href="#i-users"/></svg>Students</a>
+        <a href="#reports"><svg><use href="#i-chart"/></svg>Reports</a>
+        <span class="nav-section">System</span>
+        <a href="#storage"><svg><use href="#i-db"/></svg><span>Storage<span class="wide"> &amp; sync</span></span><span id="sync-alert" hidden></span></a>
+        <a href="#recovery" class="admin"><svg><use href="#i-shield"/></svg>Recovery</a>
+      </nav>
+      <div class="utilities">
+        <button class="icon" id="theme" aria-label="Dark mode" aria-pressed="false" title="Switch theme">
+          <svg><use href="#i-moon"/></svg><span class="wide">Dark mode</span><span class="theme-toggle wide"></span>
+        </button>
+        <a href="#storage" id="connection"><span id="cloud">Connecting</span><span id="cloud-subtitle" class="wide"></span></a>
+        <a id="profile" href="#account" aria-label="My account">
+          <span id="initials"></span>
+          <span class="profile-copy wide"><strong id="profile-name"></strong><small id="profile-role"></small></span>
+          <svg class="wide"><use href="#i-down"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="heading">
+      <div>
+        <h1 id="title">Attendance</h1>
+        <p class="subtle" id="view-detail" hidden></p>
+        <p class="today"><svg><use href="#i-calendar"/></svg><time id="today"></time></p>
+      </div>
+      <div class="actions">
+        <div id="report-actions" class="report-buttons" hidden>
+          <button class="outline" id="pdf"><svg><use href="#i-export"/></svg>Download PDF</button>
+          <button id="excel"><svg><use href="#i-export"/></svg>Excel</button>
+        </div>
+        <button id="export" class="outline" disabled><svg><use href="#i-export"/></svg>Export CSV</button>
+        <button id="bulk" class="outline"><svg><use href="#i-users"/></svg>Mark class</button>
+        <button id="new-student" class="admin" hidden><svg><use href="#i-plus"/></svg>Register student</button>
+        <button id="add" disabled><svg><use href="#i-plus"/></svg>Add attendance</button>
+      </div>
+    </div>
+    <div id="notice" role="status"></div>
+    <div id="issue-link" hidden><button class="link" id="open-issues">Review sync issues in Storage</button></div>
+    <section id="report-controls" class="panel report-header" hidden>
+      <h2>Monthly attendance</h2>
+      <div class="month-controls">
+        <button class="icon" id="prev-month" aria-label="Previous month"><svg><use href="#i-down"/></svg></button>
+        <input type="month" id="report-month" aria-label="Report month" min="0001-01" max="9999-12">
+        <button class="icon" id="next-month" aria-label="Next month"><svg><use href="#i-down"/></svg></button>
+        <label class="select"><select id="report-class" aria-label="Report class"><option value="">All classes</option></select><svg><use href="#i-down"/></svg></label>
+      </div>
+    </section>
+    <div id="stats" class="stats" aria-label="All attendance records">
+      <button class="total" data-status="" title="Show all records"><span><svg><use href="#i-users"/></svg>Total records</span><strong id="total">â€“</strong></button>
+      <button class="Present" data-status="Present"><span><svg><use href="#i-present"/></svg>Present</span><strong id="Present">â€“</strong><span class="ring"></span></button>
+      <button class="Absent" data-status="Absent"><span><svg><use href="#i-absent"/></svg>Absent</span><strong id="Absent">â€“</strong><span class="ring"></span></button>
+      <button class="Late" data-status="Late"><span><svg><use href="#i-clock"/></svg>Late</span><strong id="Late">â€“</strong><span class="ring"></span></button>
+    </div>
+
+    <section id="register" class="panel" aria-labelledby="register-title">
+      <div class="panel-head">
+        <h2 id="register-title">Attendance records <span class="count" id="record-count"></span></h2>
+        <div class="sync-info"><span id="summary"></span><button class="link" id="sync"><svg><use href="#i-refresh"/></svg><span>Sync now</span></button></div>
+      </div>
+      <div class="tools">
+        <label class="search"><svg><use href="#i-search"/></svg><input id="search" type="search" placeholder="Search student, class or subject" aria-label="Search by student, class, subject or notes"></label>
+        <button id="toggle-filters" class="outline" aria-expanded="false" aria-controls="filters"><svg><use href="#i-filter"/></svg>Filters</button>
+        <div id="filters">
+          <button id="today-filter" class="outline" aria-pressed="false">Today</button>
+          <label class="date-control"><svg><use href="#i-calendar"/></svg><span>All dates</span><input id="day" type="date" aria-label="Filter by date"></label>
+          <label class="select"><select id="class-filter" aria-label="Filter by class"><option value="">All classes</option></select><svg><use href="#i-down"/></svg></label>
+          <label class="select"><select id="attendance" aria-label="Filter by attendance"><option value="">All statuses</option><option>Present</option><option>Absent</option><option>Late</option></select><svg><use href="#i-down"/></svg></label>
+          <label class="select"><select id="filter" aria-label="Filter by sync status"><option value="">All sync states</option><option>Pending</option><option>Synced</option><option value="review">Needs review</option></select><svg><use href="#i-down"/></svg></label>
+        </div>
+      </div>
+      <div class="filtered" hidden><span id="matches"></span><button class="link" id="clear">Clear filters</button></div>
+      <table aria-label="Attendance records">
+        <thead><tr>
+          <th scope="col"><button data-sort="student">Student</button></th>
+          <th scope="col"><button data-sort="date">Date</button></th>
+          <th scope="col"><button data-sort="group_name">Class / Section</button></th>
+          <th scope="col"><button data-sort="subject">Subject</button></th>
+          <th scope="col"><button data-sort="status">Status</button></th>
+          <th scope="col"><button data-sort="sync_status">Sync status</button></th>
+          <th scope="col">Actions</th>
+        </tr></thead>
+        <tbody id="records"></tbody>
+      </table>
+      <div id="state" role="status">Loading attendance recordsâ€¦</div>
+      <div class="pagination">
+        <span aria-live="polite" id="range"></span>
+        <div>
+          <label class="select"><select id="size" aria-label="Rows per page"><option value="10">10 per page</option><option value="20">20 per page</option><option value="50">50 per page</option></select><svg><use href="#i-down"/></svg></label>
+          <button class="icon outline" id="previous" aria-label="Previous page"><svg><use href="#i-down"/></svg></button>
+          <span id="page"></span>
+          <button class="icon outline" id="next" aria-label="Next page"><svg><use href="#i-down"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="students-view" class="panel" hidden>
+      <div class="panel-head"><h2>Student directory</h2><span class="subtle" id="roster-count"></span></div>
+      <div class="roster-tools">
+        <label class="search"><svg><use href="#i-search"/></svg><input id="roster-query" type="search" aria-label="Search students" placeholder="Search by name or ID"></label>
+        <label class="select"><select id="roster-class" aria-label="Class list"><option value="">All classes</option></select><svg><use href="#i-down"/></svg></label>
+        <label class="select"><select id="roster-state" aria-label="Student list"><option value="active">Active students</option><option value="archived">Archived students</option></select><svg><use href="#i-down"/></svg></label>
+      </div>
+      <div class="directory-row directory-labels" id="roster-head" aria-hidden="true">
+        <span>Student</span><span>Student ID</span><span>Class / Section</span><span>Records</span><span>Attendance</span><span class="admin">Edit</span>
+      </div>
+      <div id="roster"></div>
+    </section>
+    <div id="report-suite" hidden>
+      <div class="report-grid">
+        <section class="panel calendar-panel">
+          <div class="panel-head"><h2 id="calendar-title">Calendar</h2><span id="month-count" class="subtle"></span></div>
+          <div id="calendar"></div>
+          <p class="subtle">Select a day to see its attendance records.</p>
+        </section>
+        <section class="panel rates-panel">
+          <div class="panel-head"><h2>Student attendance</h2><button id="risk" class="link" aria-pressed="false"></button></div>
+          <p class="subtle">Present and Late count as attended. Rates below 75% are highlighted.</p>
+          <div id="rates"></div>
+        </section>
+      </div>
+    </div>
+    <section class="panel" id="reports-view" hidden>
+      <div class="panel-head"><h2>Attendance by date</h2><span id="period"></span></div>
+      <div id="chart"></div>
+      <div class="legend"><span class="Present">Present</span><span class="Absent">Absent</span><span class="Late">Late</span></div>
+    </section>
+    <section class="panel" id="storage-view" hidden>
+      <div class="panel-head"><h2>Storage &amp; sync</h2><div class="sync-info"><a class="admin" href="#recovery">Backups &amp; recovery</a><button class="link" id="storage-sync"><svg><use href="#i-refresh"/></svg><span>Sync now</span></button></div></div>
+      <div class="storage-grid">
+        <div><h3><svg><use href="#i-db"/></svg>Local database</h3><strong id="saved">â€“</strong><span id="local">Checking SQLite</span><p id="local-info"></p></div>
+        <div><h3><svg><use href="#i-synced"/></svg>Synced</h3><strong id="Synced">â€“</strong><p id="last-sync"></p><button class="link" data-sync="Synced">View synced records</button></div>
+        <div><h3><svg><use href="#i-clock"/></svg>Pending</h3><strong id="Pending">â€“</strong><p id="queue-info"></p><button class="link" data-sync="Pending">View pending records</button></div>
+      </div>
+    </section>
+    <div id="maintenance" hidden>
+      <section class="panel sync-project">
+        <div class="panel-head"><h2><svg><use href="#i-cloud"/></svg>Cloud connection</h2><span id="project-ref" class="subtle"></span></div>
+        <p id="connection-detail"></p>
+        <p id="copy-info" class="subtle" hidden></p>
+        <div class="admin project-actions">
+          <button id="resume" hidden>Resume sync</button>
+          <button id="migration" class="link">Show Late status SQL</button>
+          <a class="link" id="editor-url" target="_blank" rel="noopener noreferrer">Open project SQL Editor â†—</a>
+        </div>
+        <button class="link admin" id="copy-sql" hidden><svg><use href="#i-copy"/></svg>Copy SQL</button>
+        <pre id="late-sql" class="admin" hidden>BEGIN;
+ALTER TABLE public.attendance
+  DROP CONSTRAINT IF EXISTS attendance_status_check,
+  ADD CONSTRAINT attendance_status_check
+  CHECK (status IN ('Present', 'Absent', 'Late'));
+COMMIT;</pre>
+        <div id="conflict-list" class="admin"></div>
+      </section>
+      <section class="panel sync-history">
+        <div class="panel-head"><h2><svg><use href="#i-history"/></svg>Sync history</h2>
+          <label class="select"><select id="history-filter" aria-label="Filter sync history"><option value="">Last 50 attempts</option><option value="Success">Successful</option><option value="Failed">Failed</option></select><svg><use href="#i-down"/></svg></label></div>
+        <div class="scroll-list" id="history"></div>
+      </section>
+    </div>
+    <div id="recovery-view" class="admin" hidden>
+      <section class="panel recovery-health">
+        <div class="panel-head">
+          <div class="identity"><span class="health-icon"><svg><use href="#i-shield"/></svg></span>
+            <div><h2 id="health-result">Database integrity</h2><p class="subtle" id="checked-at"></p></div>
+          </div>
+          <div class="actions">
+            <button class="outline" id="verify-db">Check database</button>
+            <button id="download-db"><svg><use href="#i-export"/></svg>Download backup</button>
+          </div>
+        </div>
+        <p id="recovery-event" hidden></p>
+        <div class="locations">
+          <div><h3>Local register</h3><strong id="recovery-records">â€”</strong><code>data/attendance.db</code></div>
+          <div><h3>Latest backup</h3><strong id="latest-backup">â€”</strong><code>data/backups/</code></div>
+          <div><h3>Browser queue</h3><strong id="queued-count">â€”</strong><span class="subtle">This account and browser</span></div>
+        </div>
+      </section>
+      <section class="panel recovery-guide">
+        <details><summary>What happens after a crash?</summary>
+          <p>Restart Campus Record and sign in. SQLite reopens saved records. Incomplete transactions are rolled back. Pending browser entries retry when you open this address in the same browser and account. Keep your site data until the queue is empty.</p>
+          <p>If the database is missing or damaged, the app looks for a verified backup with an administrator. It preserves damaged files in <code>data/recovery/</code> and pauses cloud sync after recovery. Check the restored register, then resume sync in <a href="#storage">Storage</a>.</p>
+          <p>If no verified copy is available, startup stops to protect existing files. With the server stopped, put a trusted downloaded backup with its original filename in <code>data/backups/</code> and restart. Store a recent download on another device in case this disk fails.</p>
+        </details>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><h2><svg><use href="#i-db"/></svg>Backups</h2><button id="make-backup" class="outline">Back up now</button></div>
+        <p class="subtle">The last 3 automatic and 14 daily backups are kept, along with manual and safety copies. Review a backup to retrieve missing records.</p>
+        <div class="scroll-list" id="backups"></div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><h2><svg><use href="#i-delete"/></svg>Recycle bin</h2><span class="subtle" id="bin-count"></span></div>
+        <label class="search bin-search"><svg><use href="#i-search"/></svg><input id="bin-search" type="search" aria-label="Search deleted records" placeholder="Find a deleted record"></label>
+        <div class="scroll-list" id="bin"></div>
+      </section>
+    </div>
+    <div id="account-view" hidden>
+      <section class="panel">
+        <div class="panel-head"><div class="identity"><span class="avatar" id="user-avatar"></span><div><h2 id="account-info"></h2><p id="account-role" class="subtle"></p></div></div><button class="outline" id="logout"><svg><use href="#i-signout"/></svg>Sign out</button></div>
+      </section>
+      <section class="panel admin">
+        <div class="panel-head"><h2>Local accounts</h2><button id="add-user"><svg><use href="#i-plus"/></svg>Create account</button></div>
+        <p class="subtle">Faculty can take attendance, edit records and run reports. Administrators can also manage students, accounts, deletions, backups and sync conflicts.</p>
+        <div id="accounts"></div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="snapshot" aria-labelledby="snapshot-title">
+    <div class="dialog-head"><h2 id="snapshot-title">Backup preview</h2><button class="icon" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+    <p id="backup-file" class="subtle"></p>
+    <p id="snapshot-count"></p>
+    <input id="backup-search" type="search" aria-label="Find in backup" placeholder="Search student, class or subject">
+    <div id="snapshot-records" class="scroll-list"></div>
+    <p class="subtle">Retrieve adds a missing entry. Restoring the full backup replaces attendance and student lists. Both create a safety copy and pause cloud sync.</p>
+    <div class="form-error" role="alert" id="preview-error"></div>
+    <div class="actions"><button class="outline" data-close>Close</button><button class="danger" id="restore-backup">Restore full backup</button></div>
+  </dialog>
+  <dialog id="student-editor" aria-labelledby="student-title">
+    <div class="dialog-head"><h2 id="student-title">Register student</h2></div>
+    <form id="student-form">
+      <label>Student ID<input id="student-id" required maxlength="40" pattern="[a-zA-Z0-9_.\-]{1,40}" placeholder="e.g. CS101"></label>
+      <label>Full name<input id="student-name" required maxlength="120"></label>
+      <label>Class or section<input id="student-group" list="groups" required maxlength="60"></label>
+      <label id="student-active-label" hidden>Status<select id="student-active"><option value="1">Active</option><option value="0">Archived</option></select></label>
+      <div class="form-error" role="alert"></div>
+      <div class="actions"><button type="button" data-close class="outline">Cancel</button><button>Save student</button></div>
+    </form>
+  </dialog>
+  <dialog id="user-editor" aria-labelledby="user-title">
+    <div class="dialog-head"><h2 id="user-title">Create local account</h2></div>
+    <form id="user-form">
+      <label>Username<input id="new-username" required minlength="3" maxlength="40" pattern="[a-zA-Z0-9_.\-]{3,40}" autocomplete="off"></label>
+      <label>Password<input id="new-password" required type="password" minlength="10" maxlength="128" autocomplete="new-password" placeholder="At least 10 characters"></label>
+      <label>Role<select id="new-role"><option value="faculty">Faculty</option><option value="admin">Administrator</option></select></label>
+      <div class="form-error" role="alert"></div>
+      <div class="actions"><button type="button" data-close class="outline">Cancel</button><button>Create account</button></div>
+    </form>
+  </dialog>
+  <dialog id="class-editor" aria-labelledby="bulk-title">
+    <div class="dialog-head"><h2 id="bulk-title">Mark class attendance</h2><button type="button" data-close class="icon" aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+    <form id="bulk-form">
+      <div class="course-inputs"><label>Class<select id="bulk-class" required></select></label>
+      <label>Date<input type="date" id="bulk-date" required max="9999-12-31"></label></div>
+      <label>Subject<input maxlength="80" id="bulk-subject" list="subjects" placeholder="Enter subject"></label>
+      <div class="bulk-head"><span id="bulk-count"></span><button type="button" class="link" id="mark-present">Mark all present</button></div>
+      <div id="bulk-rows"></div><div role="alert" class="form-error"></div>
+      <div class="actions"><button type="button" data-close class="outline">Cancel</button><button id="bulk-save">Save class</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="editor" aria-labelledby="form-title">
+    <div class="dialog-head"><h2 id="form-title">Add attendance</h2><button class="icon" aria-label="Close" id="close-editor"><svg><use href="#i-close"/></svg></button></div>
+    <form id="entry">
+      <label>Student name or ID<input id="student" list="student-list" placeholder="Enter a name or ID" required maxlength="120" pattern=".*\S.*" autocomplete="off" autofocus></label>
+      <label>Date<input id="date" type="date" required max="9999-12-31"></label>
+      <fieldset><legend>Attendance status</legend>
+        <label class="Present"><input type="radio" name="status" value="Present" required><svg><use href="#i-present"/></svg>Present</label>
+        <label class="Absent"><input type="radio" name="status" value="Absent" required><svg><use href="#i-absent"/></svg>Absent</label>
+        <label class="Late"><input type="radio" name="status" value="Late" required><svg><use href="#i-clock"/></svg>Late</label>
+      </fieldset>
+      <div class="course-inputs">
+        <label>Class or section<input id="group" maxlength="60" list="groups" placeholder="e.g. BSc CS Â· A"></label>
+        <label>Subject<input id="subject" maxlength="80" list="subjects" placeholder="e.g. Algorithms"></label>
+      </div>
+      <datalist id="student-list"></datalist><datalist id="groups"></datalist><datalist id="subjects"></datalist>
+      <label>Notes <span>(optional)</span><textarea id="notes" rows="2" maxlength="300" placeholder="Add a short remark"></textarea></label>
+      <div id="feedback" role="alert"></div>
+      <div class="actions"><button class="outline" id="cancel" type="button">Cancel</button><button id="save">Save attendance</button></div>
+    </form>
+  </dialog>
+  <dialog id="details" aria-labelledby="record-name">
+    <div class="dialog-head"><h2 id="record-name"></h2><button class="icon" aria-label="Close" id="close-details"><svg><use href="#i-close"/></svg></button></div>
+    <dl id="record-fields"></dl>
+    <div class="actions"><button class="outline" id="done">Close</button><button id="edit-details">Edit attendance</button></div>
+  </dialog>
+  <dialog id="confirm" aria-labelledby="delete-title">
+    <h2 id="delete-title">Delete attendance?</h2><p id="deletion"></p>
+    <div class="actions"><button class="outline" id="keep" autofocus>Cancel</button><button class="danger" id="remove">Delete</button></div>
+  </dialog>
+  <div id="toast" role="status"></div>
+  <template id="row">
+    <tr>
+      <td><button class="person"><span class="avatar" aria-hidden="true"></span><span class="person-name"><strong></strong><small hidden></small></span><svg class="note" hidden><use href="#i-note"/></svg></button><span class="problem"></span></td>
+      <td class="day"></td><td class="group"></td><td class="subject"></td>
+      <td><span class="badge"></span></td><td><span class="sync-state"><svg><use href="#i-synced"/></svg><span></span></span></td>
+      <td><div class="row-actions">
+        <button class="icon edit"><svg><use href="#i-edit"/></svg></button>
+        <button class="icon delete"><svg><use href="#i-delete"/></svg></button>
+      </div></td>
+    </tr>
+  </template>
+</body>
+</html>

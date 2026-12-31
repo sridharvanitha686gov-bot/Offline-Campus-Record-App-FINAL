@@ -1,0 +1,33 @@
+name: Campus Record
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install -r backend/requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - run: npm install --no-save playwright@1
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/browser.cjs
+      - run: docker compose config --quiet
+      - run: docker compose up -d --build --wait --wait-timeout 90
+      - run: curl --fail http://127.0.0.1:8081/api/health
+      - if: github.event_name == 'workflow_dispatch'
+        run: docker save "$(docker compose images -q backend)" | gzip > campus-record.tar.gz
+      - if: always()
+        run: docker compose down
+      - if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: campus-record
+          path: campus-record.tar.gz
